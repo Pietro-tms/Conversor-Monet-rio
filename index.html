@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Iosevka+Charon+Mono:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Oswald:wght@200..700&family=Quicksand:wght@300..700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="img/png" href="./Money.png">
+    <title>Moeda</title>
+</head>
+
+<body>
+    <h1>Conversor monetário</h1>
+    <div class="conteudo">
+        <input id="valorReal" placeholder="Valor em reais" type="number">
+        <h2>Converter para</h2>
+        <div class="selecao">
+            <label for="dolar">Dolár</label>
+            <input id="dolar" type="radio" name="moeda" value="True">
+            <label for="euro">Euro</label>
+            <input id="euro" type="radio" name="moeda" value="False">
+            <button onclick="converte()">Converter</button>
+        </div>
+        <h3 id="resultado">Resultado</h3>
+    </div>
+</body>
+
+<script>
+    const vReal = document.querySelector("#valorReal");
+    const tipoMoeda = document.getElementsByName("moeda");
+    const resultado = document.querySelector("#resultado");
+
+    function converte() {
+        if (tipoMoeda[0].checked) {
+            let vDolar = vReal.value * 0.19;
+            resultado.innerHTML = "$" + vDolar.toFixed(2);
+        } else {
+            let vEuro = vReal.value * 0.166;
+            resultado.innerText = "€" + vEuro.toFixed(2);
+        }
+
+
+    }
+</script>
+
+</html>
